@@ -1,0 +1,4439 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Default module",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [],
+  "paths": {
+    "/login": {
+      "post": {
+        "summary": "Login",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "x-apidog-orders": [
+                  "email",
+                  "password"
+                ],
+                "x-apidog-ignore-properties": []
+              },
+              "example": {
+                "email": "string",
+                "password": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            },
+                            "created_at": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "email",
+                            "created_at"
+                          ],
+                          "x-apidog-orders": [
+                            "id",
+                            "name",
+                            "email",
+                            "created_at"
+                          ],
+                          "x-apidog-ignore-properties": []
+                        },
+                        "access_token": {
+                          "type": "string"
+                        },
+                        "refresh_token": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "user",
+                        "access_token",
+                        "refresh_token"
+                      ],
+                      "x-apidog-orders": [
+                        "user",
+                        "access_token",
+                        "refresh_token"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Login successful",
+                  "data": {
+                    "user": {
+                      "id": 1,
+                      "name": "Madio Prasetyo Edit",
+                      "email": "v-mprasetyo@deloitte.com",
+                      "created_at": "2026-01-20T07:49:16.253889Z"
+                    },
+                    "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzE2MTQ0NzksImlhdCI6MTc3MTYxMzU3OSwidXNlcl9pZCI6MX0.bid4KIdeHGNXbVJsO-RZWSiDtbn-U0Lww_a1QqsZNqEFN-W_KL7tXzkBPN5THAoXhosaGabwLL81gpOgPX92IrSfqEIwVeDPqRMKMZf5RXJf82pYrat_yJrutc9NzoF4zN7hL1bh3G3uwYhx8eNuZr59QXzX9Q25IO1kOzYLrKa2Jylq6KDaCiJPJ4HrVNEIeVPJGo-AJza_VpfFpGnTPS_91Zd0AxB_VZfhnPjo4eWEVJLjzFDEex_HAmlafpXAocEjbD-5w2tkWGiDoUql8RU7M5WwqbrRD_JkD_m3X6cQFxi9R7X7OrIL0a0Fnk3yul47Ts-KjSpm4yq1mAVd1g",
+                    "refresh_token": ""
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "Invalid credentials"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Invalid Credentials",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "Auth",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28365273-run"
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "Logout",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Logout successful"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "Auth",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28365652-run"
+      }
+    },
+    "/register": {
+      "post": {
+        "summary": "Register",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "email",
+                  "password"
+                ],
+                "x-apidog-orders": [
+                  "name",
+                  "email",
+                  "password"
+                ],
+                "x-apidog-ignore-properties": []
+              },
+              "example": {
+                "name": "string",
+                "email": "string",
+                "password": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string"
+                            },
+                            "created_at": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "email",
+                            "created_at"
+                          ],
+                          "x-apidog-orders": [
+                            "id",
+                            "name",
+                            "email",
+                            "created_at"
+                          ],
+                          "x-apidog-ignore-properties": []
+                        },
+                        "access_token": {
+                          "type": "string"
+                        },
+                        "refresh_token": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "user",
+                        "access_token",
+                        "refresh_token"
+                      ],
+                      "x-apidog-orders": [
+                        "user",
+                        "access_token",
+                        "refresh_token"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "User registered successfully",
+                  "data": {
+                    "user": {
+                      "id": 2,
+                      "name": "Sabina Pradisty",
+                      "email": "sabinamoy@deloitte.com",
+                      "created_at": "2026-02-20T19:50:47.765068Z"
+                    },
+                    "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzE2MTc5NDcsImlhdCI6MTc3MTYxNzA0NywidXNlcl9pZCI6Mn0.ali0x34Oxq9SKRbeUNwbPqXWTjQryCxQPlMFkHYzwmdeGFG6Fp4kDqymW3JHrKgU8g7sau2VKClXTf85fGmJ9fGI49ggqW7lyqunDiikKQ_adEi-ELcalE9M8sgUEVG0FIv0x8tHlE0QuW_-Qxm9nDgEzBvtfyEEwrLEBVekzYF4QnOa-sdRsRwxvAQAHNy08trKcgYlon5Tk7xJyJHxvm26XEw5h27QMHB3Ix8zRFPyfVyiFvJE6KwRexHzYKE_WmhQtiHe3oFMiK3Jy7IWacL8aM0qJcteAbBk3KhaomWAn7rFnAtQsF96q0HNACr4ZJu3hnW74IufCtyYpbO5Wg",
+                    "refresh_token": ""
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "Error creating user"
+                }
+              }
+            },
+            "x-apidog-name": "Error Creating User",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "Auth",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28366170-run"
+      }
+    },
+    "/refresh": {
+      "post": {
+        "summary": "Refresh Token",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "access_token": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "access_token"
+                      ],
+                      "x-apidog-orders": [
+                        "access_token"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Token refreshed successfully",
+                  "data": {
+                    "access_token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzE2MjA2MjIsImlhdCI6MTc3MTYxOTcyMiwianRpIjoiOGUwNTE0N2MtZThjOS00M2RlLWFiMjEtOTNiMzJkYjg2NmIyIiwidXNlcl9pZCI6MX0.C3keQZS5goyPTHlE-QRIoNWEjrJy8VdPIWZHRYSczznma-_gnEN88DvIvr8U-5uxkKNLhuoyNLA3awA-yKBivW7Rakpp81TloWDJKwkuLZFT4xgdT7EFB6bJ27kTfKXfFEGqvpoytSQuioqekoCThYE1-f0tVpQXmqTHZiR1oNB4wsIgPpUBObHvHk5H_bqF9EMkgZQhIuCO6iVPoMkLeSffpIx_bTEoKx3faLiwfMKHqJdeYpTDiJrEqxXnfoi1oKSQrwkmE-vBG-0aqxzW0QmSSpdULhD-rb-VS2ULT5grROTUw4_9huIX7eMJLniHs-ZS-svy4QwGXpQJF689jg"
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "No refresh token"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "No Refresh Token",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "Auth",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28366844-run"
+      }
+    },
+    "/api/users": {
+      "get": {
+        "summary": "Get Users",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Nomor halaman (default: 1, minimum: 1)",
+            "required": false,
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Jumlah data per halaman (default: 10, maksimal: 100)",
+            "required": false,
+            "example": "10",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "email",
+                          "created_at"
+                        ],
+                        "x-apidog-orders": [
+                          "id",
+                          "name",
+                          "email",
+                          "created_at"
+                        ],
+                        "x-apidog-ignore-properties": []
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "integer"
+                        },
+                        "per_page": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": "integer"
+                        },
+                        "total_pages": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "page",
+                        "per_page",
+                        "total",
+                        "total_pages"
+                      ],
+                      "x-apidog-orders": [
+                        "page",
+                        "per_page",
+                        "total",
+                        "total_pages"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Users retrieved successfully",
+                  "data": [
+                    {
+                      "id": 2,
+                      "name": "Sabina Pradisty",
+                      "email": "sabinamoy@deloitte.com",
+                      "created_at": "2026-02-20T19:50:47.765068Z"
+                    },
+                    {
+                      "id": 1,
+                      "name": "Madio Prasetyo Edit",
+                      "email": "v-mprasetyo@deloitte.com",
+                      "created_at": "2026-01-20T07:49:16.253889Z"
+                    }
+                  ],
+                  "meta": {
+                    "page": 1,
+                    "per_page": 10,
+                    "total": 2,
+                    "total_pages": 1
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "Invalid token"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Invalid",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/User",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28365726-run"
+      },
+      "post": {
+        "summary": "Create User",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "email"
+                ],
+                "x-apidog-orders": [
+                  "name",
+                  "email"
+                ],
+                "x-apidog-ignore-properties": []
+              },
+              "example": {
+                "name": "Jane Doe",
+                "email": "jane@example.com"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "email",
+                        "created_at"
+                      ],
+                      "x-apidog-orders": [
+                        "id",
+                        "name",
+                        "email",
+                        "created_at"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "User created successfully",
+                  "data": {
+                    "id": 4,
+                    "name": "Jane Doe",
+                    "email": "jane@example.com",
+                    "created_at": "0001-01-01T00:00:00Z"
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "Invalid token"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Invalid Token",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/User",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28384940-run"
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "summary": "Get Users By ID",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "email",
+                        "created_at"
+                      ],
+                      "x-apidog-orders": [
+                        "id",
+                        "name",
+                        "email",
+                        "created_at"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Users retrieved successfully",
+                  "data": [
+                    {
+                      "id": 1,
+                      "name": "Madio Prasetyo Edit",
+                      "email": "v-mprasetyo@deloitte.com",
+                      "created_at": "2026-01-20T07:49:16.253889Z"
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "Invalid token"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Invalid",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 4
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "User not found"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "User Not Found",
+            "x-apidog-ordering": 2
+          },
+          "x-apidog-additional-responses": [
+            {
+              "statusCode": 401,
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "success": {
+                        "type": "boolean"
+                      },
+                      "error": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "success",
+                      "error"
+                    ],
+                    "x-apidog-orders": [
+                      "success",
+                      "error"
+                    ],
+                    "x-apidog-ignore-properties": []
+                  },
+                  "example": {
+                    "success": false,
+                    "error": "Token has been revoked"
+                  }
+                }
+              },
+              "headers": {},
+              "x-apidog-name": "Access Token Revoke",
+              "x-apidog-ordering": 3
+            }
+          ]
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/User",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28365734-run"
+      },
+      "put": {
+        "summary": "Edit User",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "4",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "email"
+                ],
+                "x-apidog-orders": [
+                  "name",
+                  "email"
+                ],
+                "x-apidog-ignore-properties": []
+              },
+              "example": {
+                "name": "John Smith",
+                "email": "johnsmith@example.com"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "email",
+                        "created_at"
+                      ],
+                      "x-apidog-orders": [
+                        "id",
+                        "name",
+                        "email",
+                        "created_at"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "User updated successfully",
+                  "data": {
+                    "id": 4,
+                    "name": "John Smith",
+                    "email": "johnsmith@example.com",
+                    "created_at": "0001-01-01T00:00:00Z"
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "User not found"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "User Not Found",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/User",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28385009-run"
+      },
+      "delete": {
+        "summary": "Delete User",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": true,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "User deleted successfully"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "User not found"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "User Not Found",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/User",
+        "x-apidog-status": "developing",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28385244-run"
+      }
+    },
+    "/api/roles": {
+      "get": {
+        "summary": "List Roles",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "code",
+                          "description",
+                          "created_at"
+                        ],
+                        "x-apidog-orders": [
+                          "id",
+                          "name",
+                          "code",
+                          "description",
+                          "created_at"
+                        ],
+                        "x-apidog-ignore-properties": []
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Roles retrieved successfully",
+                  "data": [
+                    {
+                      "id": 1,
+                      "name": "Super Admin",
+                      "code": "super_admin",
+                      "description": "Full system access",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 2,
+                      "name": "Admin",
+                      "code": "admin",
+                      "description": "Administrator with most permissions",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 3,
+                      "name": "User",
+                      "code": "user",
+                      "description": "Standard user",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 1
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "Forbidden: insufficient permission"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "insufficient Permission",
+            "x-apidog-ordering": 0
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Role",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28403730-run"
+      },
+      "post": {
+        "summary": "Create Role",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "code"
+                ],
+                "x-apidog-orders": [
+                  "name",
+                  "code",
+                  "description"
+                ],
+                "x-apidog-ignore-properties": []
+              },
+              "example": {
+                "name": "Guest",
+                "code": "guest",
+                "description": "test description"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-orders": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Role created successfully",
+                  "data": {
+                    "id": 4,
+                    "name": "Guest",
+                    "code": "guest",
+                    "description": "test description",
+                    "created_at": "2026-02-22T17:23:00.286567Z"
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Role",
+        "x-apidog-status": "developing",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422288-run"
+      }
+    },
+    "/api/roles/{id}": {
+      "get": {
+        "summary": "Get Role",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-orders": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Role retrieved successfully",
+                  "data": {
+                    "id": 1,
+                    "name": "Super Admin",
+                    "code": "super_admin",
+                    "description": "Full system access",
+                    "created_at": "2026-02-21T09:37:57.125534Z"
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Role",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422264-run"
+      },
+      "put": {
+        "summary": "Update Role",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "code",
+                  "description"
+                ],
+                "x-apidog-orders": [
+                  "name",
+                  "code",
+                  "description"
+                ],
+                "x-apidog-ignore-properties": []
+              },
+              "example": {
+                "name": "Guest",
+                "code": "guest",
+                "description": "Update description"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-orders": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Role updated successfully",
+                  "data": {
+                    "id": 4,
+                    "name": "Guest",
+                    "code": "guest",
+                    "description": "Update description",
+                    "created_at": "0001-01-01T00:00:00Z"
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Role",
+        "x-apidog-status": "developing",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422721-run"
+      },
+      "delete": {
+        "summary": "Delete Role",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "x-apidog-ignore-properties": [],
+                  "x-apidog-orders": []
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Role",
+        "x-apidog-status": "developing",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422726-run"
+      }
+    },
+    "/api/permissions": {
+      "get": {
+        "summary": "List Permissions",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Berare {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "resource": {
+                            "type": "string"
+                          },
+                          "action": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "code",
+                          "resource",
+                          "action",
+                          "description",
+                          "created_at"
+                        ],
+                        "x-apidog-orders": [
+                          "id",
+                          "name",
+                          "code",
+                          "resource",
+                          "action",
+                          "description",
+                          "created_at"
+                        ],
+                        "x-apidog-ignore-properties": []
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Permissions retrieved successfully",
+                  "data": [
+                    {
+                      "id": 8,
+                      "name": "Manage organizations",
+                      "code": "organizations:manage",
+                      "resource": "organizations",
+                      "action": "manage",
+                      "description": "CRUD organizations and members",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 7,
+                      "name": "Manage permissions",
+                      "code": "permissions:manage",
+                      "resource": "permissions",
+                      "action": "manage",
+                      "description": "Manage role permissions",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 6,
+                      "name": "Manage roles",
+                      "code": "roles:manage",
+                      "resource": "roles",
+                      "action": "manage",
+                      "description": "CRUD roles and assign to users",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 3,
+                      "name": "Create user",
+                      "code": "users:create",
+                      "resource": "users",
+                      "action": "create",
+                      "description": "Create new user",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 5,
+                      "name": "Delete user",
+                      "code": "users:delete",
+                      "resource": "users",
+                      "action": "delete",
+                      "description": "Delete user",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 1,
+                      "name": "List users",
+                      "code": "users:list",
+                      "resource": "users",
+                      "action": "list",
+                      "description": "View list of users",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 2,
+                      "name": "View user",
+                      "code": "users:read",
+                      "resource": "users",
+                      "action": "read",
+                      "description": "View single user",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 4,
+                      "name": "Update user",
+                      "code": "users:update",
+                      "resource": "users",
+                      "action": "update",
+                      "description": "Update user",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Permissions",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422747-run"
+      }
+    },
+    "/api/permissions/{id}": {
+      "get": {
+        "summary": "Get Permission",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "resource": {
+                          "type": "string"
+                        },
+                        "action": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "code",
+                        "resource",
+                        "action",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-orders": [
+                        "id",
+                        "name",
+                        "code",
+                        "resource",
+                        "action",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Permission retrieved successfully",
+                  "data": {
+                    "id": 1,
+                    "name": "List users",
+                    "code": "users:list",
+                    "resource": "users",
+                    "action": "list",
+                    "description": "View list of users",
+                    "created_at": "2026-02-21T09:37:57.125534Z"
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Permissions",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422750-run"
+      }
+    },
+    "/api/permissions/roles/{roleId}": {
+      "get": {
+        "summary": "Permissions of a Role",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "roleId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "resource": {
+                            "type": "string"
+                          },
+                          "action": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "code",
+                          "resource",
+                          "action",
+                          "description",
+                          "created_at"
+                        ],
+                        "x-apidog-orders": [
+                          "id",
+                          "name",
+                          "code",
+                          "resource",
+                          "action",
+                          "description",
+                          "created_at"
+                        ],
+                        "x-apidog-ignore-properties": []
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Role permissions retrieved successfully",
+                  "data": [
+                    {
+                      "id": 8,
+                      "name": "Manage organizations",
+                      "code": "organizations:manage",
+                      "resource": "organizations",
+                      "action": "manage",
+                      "description": "CRUD organizations and members",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 7,
+                      "name": "Manage permissions",
+                      "code": "permissions:manage",
+                      "resource": "permissions",
+                      "action": "manage",
+                      "description": "Manage role permissions",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 6,
+                      "name": "Manage roles",
+                      "code": "roles:manage",
+                      "resource": "roles",
+                      "action": "manage",
+                      "description": "CRUD roles and assign to users",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 3,
+                      "name": "Create user",
+                      "code": "users:create",
+                      "resource": "users",
+                      "action": "create",
+                      "description": "Create new user",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 5,
+                      "name": "Delete user",
+                      "code": "users:delete",
+                      "resource": "users",
+                      "action": "delete",
+                      "description": "Delete user",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 1,
+                      "name": "List users",
+                      "code": "users:list",
+                      "resource": "users",
+                      "action": "list",
+                      "description": "View list of users",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 2,
+                      "name": "View user",
+                      "code": "users:read",
+                      "resource": "users",
+                      "action": "read",
+                      "description": "View single user",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    },
+                    {
+                      "id": 4,
+                      "name": "Update user",
+                      "code": "users:update",
+                      "resource": "users",
+                      "action": "update",
+                      "description": "Update user",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Permissions",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422832-run"
+      }
+    },
+    "/api/permissions/roles/{roleId}/permissions/{permissionId}": {
+      "post": {
+        "summary": "Assign Permission to Role",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "roleId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "3",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "permissionId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "4",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Permission assigned to role successfully"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "Error assigning permission"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Error Assign",
+            "x-apidog-ordering": 3
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Permissions",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422846-run"
+      },
+      "delete": {
+        "summary": "Revoke Permission from Role",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "roleId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "3",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "permissionId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "4",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Permission revoked from role successfully"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 1
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Permissions",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422864-run"
+      }
+    },
+    "/api/users/{userId}/roles": {
+      "get": {
+        "summary": "List Roles of User",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        },
+                        "x-apidog-orders": [
+                          "id",
+                          "name",
+                          "code",
+                          "description",
+                          "created_at"
+                        ],
+                        "x-apidog-ignore-properties": []
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "User roles retrieved successfully",
+                  "data": [
+                    {
+                      "id": 2,
+                      "name": "Admin",
+                      "code": "admin",
+                      "description": "Administrator with most permissions",
+                      "created_at": "2026-02-21T09:37:57.125534Z"
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/User Roles",
+        "x-apidog-status": "developing",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422872-run"
+      },
+      "post": {
+        "summary": "Assign Role",
+        "deprecated": false,
+        "description": "User ID fill in path param and Role ID  fill in Body Request",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": 2,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role_id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "role_id"
+                ],
+                "x-apidog-orders": [
+                  "role_id"
+                ],
+                "x-apidog-ignore-properties": []
+              },
+              "example": {
+                "role_id": 2
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Role assigned to user successfully"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "Error assigning role"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Error Assign",
+            "x-apidog-ordering": 3
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/User Roles",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28422899-run"
+      }
+    },
+    "/api/users/{userId}/roles/{roleId}": {
+      "delete": {
+        "summary": "Revoke Role from User",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "2",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roleId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "2",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Role revoked from user successfully"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/User Roles",
+        "x-apidog-status": "developing",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28423020-run"
+      }
+    },
+    "/api/organizations": {
+      "get": {
+        "summary": "List Organizations",
+        "deprecated": false,
+        "description": "Support Pagination",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        },
+                        "x-apidog-orders": [
+                          "id",
+                          "name",
+                          "code",
+                          "description",
+                          "created_at"
+                        ],
+                        "x-apidog-ignore-properties": []
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "page": {
+                          "type": "integer"
+                        },
+                        "per_page": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": "integer"
+                        },
+                        "total_pages": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "page",
+                        "per_page",
+                        "total",
+                        "total_pages"
+                      ],
+                      "x-apidog-orders": [
+                        "page",
+                        "per_page",
+                        "total",
+                        "total_pages"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data",
+                    "meta"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Organizations retrieved successfully",
+                  "data": [
+                    {
+                      "id": 1,
+                      "name": "Dios Ads",
+                      "code": "DA",
+                      "description": "Nama UMKM/PT/CV",
+                      "created_at": "2026-02-22T18:45:47.039335Z"
+                    }
+                  ],
+                  "meta": {
+                    "page": 1,
+                    "per_page": 10,
+                    "total": 1,
+                    "total_pages": 1
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Organizations",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28423032-run"
+      },
+      "post": {
+        "summary": "Create Organization",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "code",
+                  "description"
+                ],
+                "x-apidog-orders": [
+                  "name",
+                  "code",
+                  "description"
+                ],
+                "x-apidog-ignore-properties": []
+              },
+              "example": {
+                "name": "Dios Ads",
+                "code": "DA",
+                "description": "Nama UMKM/PT/CV"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-orders": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Organization created successfully",
+                  "data": {
+                    "id": 1,
+                    "name": "Dios Ads",
+                    "code": "DA",
+                    "description": "Nama UMKM/PT/CV",
+                    "created_at": "2026-02-22T18:45:47.039335Z"
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Organizations",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28423042-run"
+      }
+    },
+    "/api/organizations/{id}": {
+      "get": {
+        "summary": "Get Organization",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-orders": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Organization retrieved successfully",
+                  "data": {
+                    "id": 1,
+                    "name": "Dios Ads",
+                    "code": "DA",
+                    "description": "Nama UMKM/PT/CV",
+                    "created_at": "2026-02-22T18:45:47.039335Z"
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "error"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": false,
+                  "error": "Organization not found"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Not Found",
+            "x-apidog-ordering": 3
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Organizations",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28423033-run"
+      },
+      "put": {
+        "summary": "Update Organization",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "code",
+                  "description"
+                ],
+                "x-apidog-orders": [
+                  "name",
+                  "code",
+                  "description"
+                ],
+                "x-apidog-ignore-properties": []
+              },
+              "example": {
+                "name": "Dios Ads",
+                "code": "DA",
+                "description": "Nama UMKM/PT/CV Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-orders": [
+                        "id",
+                        "name",
+                        "code",
+                        "description",
+                        "created_at"
+                      ],
+                      "x-apidog-ignore-properties": []
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Organization updated successfully",
+                  "data": {
+                    "id": 1,
+                    "name": "Dios Ads",
+                    "code": "DA",
+                    "description": "Nama UMKM/PT/CV Update",
+                    "created_at": "0001-01-01T00:00:00Z"
+                  }
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Organizations",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28423052-run"
+      },
+      "delete": {
+        "summary": "Delete Organization",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Organization deleted successfully"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Organizations",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28423056-run"
+      }
+    },
+    "/api/organizations/{id}/users": {
+      "get": {
+        "summary": "List Members",
+        "deprecated": false,
+        "description": "Show list user by Organization",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID Organization",
+            "required": true,
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "organization_id": {
+                            "type": "integer"
+                          },
+                          "user_id": {
+                            "type": "integer"
+                          },
+                          "user_name": {
+                            "type": "string"
+                          },
+                          "user_email": {
+                            "type": "string"
+                          },
+                          "role_id": {
+                            "type": "integer"
+                          },
+                          "role_name": {
+                            "type": "string"
+                          },
+                          "role_code": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "organization_id",
+                          "user_id",
+                          "user_name",
+                          "user_email",
+                          "role_id",
+                          "role_name",
+                          "role_code",
+                          "created_at"
+                        ],
+                        "x-apidog-orders": [
+                          "id",
+                          "organization_id",
+                          "user_id",
+                          "user_name",
+                          "user_email",
+                          "role_id",
+                          "role_name",
+                          "role_code",
+                          "created_at"
+                        ],
+                        "x-apidog-ignore-properties": []
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message",
+                    "data"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Organization members retrieved successfully",
+                  "data": [
+                    {
+                      "id": 3,
+                      "organization_id": 2,
+                      "user_id": 2,
+                      "user_name": "Sabina Pradisty",
+                      "user_email": "sabinamoy@deloitte.com",
+                      "role_id": 2,
+                      "role_name": "Admin",
+                      "role_code": "admin",
+                      "created_at": "2026-02-22T19:06:54.648395Z"
+                    },
+                    {
+                      "id": 2,
+                      "organization_id": 2,
+                      "user_id": 1,
+                      "user_name": "Madio Prasetyo Edit",
+                      "user_email": "v-mprasetyo@deloitte.com",
+                      "role_id": 1,
+                      "role_name": "Super Admin",
+                      "role_code": "super_admin",
+                      "created_at": "2026-02-22T19:05:21.981902Z"
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Organizations",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28423066-run"
+      },
+      "post": {
+        "summary": "Add Member",
+        "deprecated": false,
+        "description": "ID Organization fill in path param and User ID and Role ID fill in Request Body",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID Organization",
+            "required": true,
+            "example": "2",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "integer",
+                    "description": "User ID "
+                  },
+                  "role_id": {
+                    "type": "integer",
+                    "description": "Role ID must equal with role user"
+                  }
+                },
+                "required": [
+                  "user_id",
+                  "role_id"
+                ],
+                "x-apidog-orders": [
+                  "user_id",
+                  "role_id"
+                ],
+                "x-apidog-ignore-properties": []
+              },
+              "example": {
+                "user_id": 1,
+                "role_id": 1
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Member added to organization successfully"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Organizations",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28423143-run"
+      }
+    },
+    "/api/organizations/{id}/users/{userId}": {
+      "delete": {
+        "summary": "Remove Member",
+        "deprecated": false,
+        "description": "Delete one of the member in Organization",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID Organization",
+            "required": true,
+            "example": "2",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "ID User to be remove in Organization",
+            "required": true,
+            "example": "2",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{access_token}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-orders": [
+                    "success",
+                    "message"
+                  ],
+                  "x-apidog-ignore-properties": []
+                },
+                "example": {
+                  "success": true,
+                  "message": "Member removed from organization successfully"
+                }
+              }
+            },
+            "headers": {},
+            "x-apidog-name": "Success",
+            "x-apidog-ordering": 0
+          },
+          "401": {
+            "$ref": "#/components/responses/Invalid Token",
+            "description": "",
+            "x-apidog-ordering": 1
+          },
+          "403": {
+            "$ref": "#/components/responses/Insufficient Permission",
+            "description": "",
+            "x-apidog-ordering": 2
+          }
+        },
+        "security": [],
+        "x-apidog-folder": "User Management/Organizations",
+        "x-apidog-status": "developing",
+        "x-apidog-maintainer": "v-mprasetyo",
+        "x-run-in-apidog": "https://app.apidog.com/web/project/1204703/apis/api-28423192-run"
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "responses": {
+      "Insufficient Permission": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean"
+                },
+                "error": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "success",
+                "error"
+              ],
+              "x-apidog-orders": [
+                "success",
+                "error"
+              ]
+            },
+            "examples": {
+              "Example 1": {
+                "summary": "Example 1",
+                "value": {
+                  "success": false,
+                  "error": "Forbidden: insufficient permission"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Invalid Token": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean"
+                },
+                "error": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "success",
+                "error"
+              ],
+              "x-apidog-orders": [
+                "success",
+                "error"
+              ]
+            },
+            "examples": {
+              "Example 1": {
+                "summary": "Example 1",
+                "value": {
+                  "success": false,
+                  "error": "Invalid token"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Deleted Success": {
+        "description": "",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": "boolean"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "success",
+                "message"
+              ],
+              "x-apidog-orders": [
+                "success",
+                "message"
+              ]
+            },
+            "examples": {
+              "Example 1": {
+                "summary": "Example 1",
+                "value": {
+                  "success": true,
+                  "message": "..... deleted successfully"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Access Token": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Develop Env"
+    }
+  ],
+  "security": []
+}
